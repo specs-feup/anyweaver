@@ -1,12 +1,12 @@
-/* eslint-disable @typescript-eslint/no-unsafe-return */
-/* eslint-disable @typescript-eslint/no-unsafe-call */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
+/* oxlint-disable typescript/no-unsafe-return */
+/* oxlint-disable typescript/no-unsafe-call */
+/* oxlint-disable typescript/no-unsafe-assignment */
+/* oxlint-disable typescript/no-unsafe-member-access */
 
-import { wrapJoinPoint } from "@specs-feup/lara/api/LaraJoinPoint.js";
-import JavaTypes from "@specs-feup/lara/api/lara/util/JavaTypes.js";
-import Weaver from "@specs-feup/lara/api/weaver/Weaver.js"
-//import type { Joinpoint } from "../Joinpoints.js";
+import { wrapJoinPoint } from "@specs-feup/lara/api/LaraJoinPoint.ts";
+import JavaTypes from "@specs-feup/lara/api/lara/util/JavaTypes.ts";
+import Weaver from "@specs-feup/lara/api/weaver/Weaver.ts"
+//import type { Joinpoint } from "../Joinpoints.ts";
 
 export default class Parsers {
   public static json(code: string, options = { kindAttr: "type", childrenAttr: "children", isFlat: true }){//: Joinpoint {

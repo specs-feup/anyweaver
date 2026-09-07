@@ -16,25 +16,22 @@ package pt.up.fe.specs.anycompiler.weaver.joinpoints;
 import pt.up.fe.specs.anycompiler.ast.AnyNode;
 import pt.up.fe.specs.anycompiler.weaver.AnyJoinpoints;
 import pt.up.fe.specs.anycompiler.weaver.AnyWeaver;
-import pt.up.fe.specs.anycompiler.weaver.abstracts.joinpoints.AAny;
-import pt.up.fe.specs.anycompiler.weaver.abstracts.joinpoints.AJoinPoint;
+import pt.up.fe.specs.anycompiler.weaver.abstracts.joinpoints.AApp;
+import pt.up.fe.specs.anycompiler.weaver.abstracts.joinpoints.AJoinpoint;
 
-public class AnyJp extends AAny {
+public class AnyApp<Self extends AnyApp<Self>> extends AApp<Self> {
 
-    private final AnyNode node;
-
-    public AnyJp(AnyNode node, AnyWeaver weaver) {
-        super(weaver);
-        this.node = node;
+    public AnyApp(AnyNode node, AnyWeaver weaver) {
+        super(node, weaver);
     }
 
     @Override
-    public AnyNode getNode() {
-        return node;
+    public AnyNode getNodeImpl() {
+        return (AnyNode) super.getNodeImpl();
     }
 
     @Override
-    public AJoinPoint copyImpl() {
-        return AnyJoinpoints.create(node.copy(), getWeaverEngine());
+    public AJoinpoint<?> addAstImpl(AJoinpoint<?> ast) {
+        return AnyJoinpoints.create(this.getNodeImpl().addChild(ast.getNodeImpl()), getWeaverEngine());
     }
 }

@@ -15,32 +15,31 @@ package pt.up.fe.specs.anycompiler.weaver;
 
 import pt.up.fe.specs.anycompiler.ast.AnyNode;
 import pt.up.fe.specs.anycompiler.ast.GenericAnyNode;
-import pt.up.fe.specs.anycompiler.weaver.abstracts.AAnyWeaverJoinPoint;
-import pt.up.fe.specs.anycompiler.weaver.abstracts.joinpoints.AJoinPoint;
-import pt.up.fe.specs.anycompiler.weaver.joinpoints.AnyJp;
-import pt.up.fe.specs.anycompiler.weaver.joinpoints.AppJp;
+import pt.up.fe.specs.anycompiler.weaver.abstracts.joinpoints.AJoinpoint;
+import pt.up.fe.specs.anycompiler.weaver.joinpoints.AnyAny;
+import pt.up.fe.specs.anycompiler.weaver.joinpoints.AnyApp;
 import pt.up.fe.specs.util.SpecsLogs;
 import pt.up.fe.specs.util.classmap.BiFunctionClassMap;
 
 public class AnyJoinpoints {
 
-    private static final BiFunctionClassMap<AnyNode, AnyWeaver, AAnyWeaverJoinPoint> JOINPOINT_FACTORY;
+    private static final BiFunctionClassMap<AnyNode, AnyWeaver, AJoinpoint<?>> JOINPOINT_FACTORY;
     static {
         JOINPOINT_FACTORY = new BiFunctionClassMap<>();
         JOINPOINT_FACTORY.put(GenericAnyNode.class, AnyJoinpoints::jpBuilder);
     }
 
-    private static AAnyWeaverJoinPoint jpBuilder(AnyNode node, AnyWeaver weaver) {
+    private static AJoinpoint<?> jpBuilder(AnyNode node, AnyWeaver weaver) {
 
         if (node.getKind().equals("app")) {
-            return new AppJp(node, weaver);
+            return new AnyApp<>(node, weaver);
         }
 
         // Default
-        return new AnyJp(node, weaver);
+        return new AnyAny<>(node, weaver);
     }
 
-    public static AAnyWeaverJoinPoint createFromLara(Object node, AnyWeaver weaver) {
+    public static AJoinpoint<?> createFromLara(Object node, AnyWeaver weaver) {
         if (!(node instanceof AnyNode)) {
             throw new RuntimeException(
                     "Expected input to be a AnyNode, is " + node.getClass().getSimpleName() + ": " + node);
@@ -49,7 +48,7 @@ public class AnyJoinpoints {
         return create((AnyNode) node, weaver);
     }
 
-    public static AAnyWeaverJoinPoint create(AnyNode node, AnyWeaver weaver) {
+    public static AJoinpoint<?> create(AnyNode node, AnyWeaver weaver) {
         if (node == null) {
             SpecsLogs.debug("AnyJoinpoints: tried to create join point from null node, returning undefined");
             return null;
@@ -58,7 +57,7 @@ public class AnyJoinpoints {
         return JOINPOINT_FACTORY.apply(node, weaver);
     }
 
-    public static <T extends AJoinPoint> T create(AnyNode node, AnyWeaver weaver, Class<T> targetClass) {
+    public static <T extends AJoinpoint<?>> T create(AnyNode node, AnyWeaver weaver, Class<T> targetClass) {
         if (targetClass == null) {
             throw new RuntimeException("Check if you meant to call 'create' with a single argument");
         }

@@ -1,13 +1,11 @@
-import { WeaverLegacyTester } from "@specs-feup/lara/jest/WeaverLegacyTester.js";
-import JavaTypes from "@specs-feup/lara/api/lara/util/JavaTypes.js";
-import Parsers from "./weaver/Parsers.js";
-import AnyJoinPoints from "./anyweaver/AnyJoinPoints.js";
 import path from "path";
 import fs from "fs";
+import { WeaverLegacyTester } from "@specs-feup/lara/vitest/WeaverLegacyTester.ts";
+import JavaTypes from "@specs-feup/lara/api/lara/util/JavaTypes.ts";
+import Parsers from "./weaver/Parsers.ts";
+import AnyJoinPoints from "./anyweaver/AnyJoinPoints.ts";
 
-// FIXME: Since this is a single test, we can move it to the new test harness instead of using the legacy one.
-
-/* eslint-disable jest/expect-expect */
+/* oxlint-disable vitest/expect-expect */
 describe("Legacy Integration Tests", () => {
     function newTester() {
         return new WeaverLegacyTester(
@@ -19,7 +17,7 @@ describe("Legacy Integration Tests", () => {
 
     it("Basic", async () => {
         await newTester().test("Srl.js", "srl-ast.json");
-    });
+    }, 10_000);
 
     // Regression test: the JS bridge must pass the weaver engine to the Java
     // factory methods, which no longer accept one-argument calls.
@@ -37,5 +35,5 @@ describe("Legacy Integration Tests", () => {
         const anyNode = parser.parse(src);
         const fromRawNode = AnyJoinPoints.toJoinPoint(anyNode);
         expect(fromRawNode).toBeDefined();
-    });
+    }, 10_000);
 });
