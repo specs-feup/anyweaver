@@ -51,7 +51,7 @@ public class AnyJoinpoints {
 
     public static AAnyWeaverJoinPoint create(AnyNode node, AnyWeaver weaver) {
         if (node == null) {
-            SpecsLogs.debug("CxxJoinpoints: tried to create join point from null node, returning undefined");
+            SpecsLogs.debug("AnyJoinpoints: tried to create join point from null node, returning undefined");
             return null;
         }
 
