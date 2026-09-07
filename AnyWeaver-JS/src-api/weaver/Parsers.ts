@@ -26,7 +26,7 @@ export default class Parsers {
       "pt.up.fe.specs.anycompiler.weaver.AnyJoinpoints"
     );
 
-    return wrapJoinPoint(AnyJoinpoints.create(anyNode));// as Joinpoint;
+    return wrapJoinPoint(AnyJoinpoints.create(anyNode, Weaver.getWeaverEngine()));// as Joinpoint;
   }
 
   public static antlr(code: string, rule: string, grammarName: string, grammarPackage: string){//: Joinpoint {
@@ -57,6 +57,6 @@ export default class Parsers {
       // Create Java and JS join point
       const AnyJoinpoints = JavaTypes.getType("pt.up.fe.specs.anycompiler.weaver.AnyJoinpoints");
 
-      return AnyJoinpoints.create(anyRoot);// as Joinpoint;
+      return AnyJoinpoints.create(anyRoot, Weaver.getWeaverEngine());// as Joinpoint;
     }
 }

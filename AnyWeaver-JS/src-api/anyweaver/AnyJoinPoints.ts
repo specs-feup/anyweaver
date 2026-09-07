@@ -10,7 +10,7 @@ import Weaver from "@specs-feup/lara/api/weaver/Weaver.js";
  */
 export default class AnyJoinPoints {
   static toJoinPoint(node: any): Joinpoints.Joinpoint {
-    return wrapJoinPoint(AnyJavaTypes.AnyJoinPoints.createFromLara(node));
+    return wrapJoinPoint(AnyJavaTypes.AnyJoinPoints.createFromLara(node, Weaver.getWeaverEngine()));
   }
 
   /**
