@@ -156,7 +156,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node-version: ['24.x', '22.x']
+        node-version: ['25.x', '24.x']
         os: [ubuntu-latest, windows-2022, macos-latest]
 
     runs-on: ${{ matrix.os }}
