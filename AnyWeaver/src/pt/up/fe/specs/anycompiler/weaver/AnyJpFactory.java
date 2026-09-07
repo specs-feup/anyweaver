@@ -11,7 +11,7 @@ public class AnyJpFactory {
      * @param kind
      * @return
      */
-    public static AAny anyNode(AnyWeaver weaver, String kind) {
+    public static AAny<?> anyNode(AnyWeaver weaver, String kind) {
         var node = new GenericAnyNode(kind);
         return AnyJoinpoints.create(node, weaver, AAny.class);
     }

@@ -1,25 +1,27 @@
 package pt.up.fe.specs.anycompiler.weaver;
 
+import java.io.File;
+import java.util.*;
+
+import org.lara.interpreter.weaver.ast.AstMethods;
+import org.lara.interpreter.weaver.ast.TreeNodeAstMethods;
 import org.lara.interpreter.weaver.interf.AGear;
-import org.lara.interpreter.weaver.interf.JoinPoint;
 import org.lara.interpreter.weaver.options.WeaverOption;
-import org.lara.language.specification.dsl.LanguageSpecification;
 import org.suikasoft.jOptions.Interfaces.DataStore;
+
 import pt.up.fe.specs.anycompiler.ast.AnyNode;
 import pt.up.fe.specs.anycompiler.ast.GenericAnyNode;
 import pt.up.fe.specs.anycompiler.parsers.JsonParser;
+import pt.up.fe.specs.anycompiler.weaver.abstracts.joinpoints.AJoinpoint;
 import pt.up.fe.specs.anycompiler.weaver.abstracts.weaver.AAnyWeaver;
 import pt.up.fe.specs.util.SpecsIo;
 import pt.up.fe.specs.util.SpecsLogs;
 
-import java.io.File;
-import java.util.*;
-
 /**
- * Weaver Implementation for SmaliWeaver<br>
+ * Weaver Implementation for AnyWeaver<br>
  * Since the generated abstract classes are always overwritten, their implementation should be done by extending those
  * abstract classes with user-defined classes.<br>
- * The abstract class {@link pt.up.fe.specs.anycompiler.weaver.abstracts.AAnyWeaverJoinPoint} can be used to add
+ * The abstract class {@link pt.up.fe.specs.anycompiler.weaver.joinpoints.AnyJoinpoint} can be used to add
  * user-defined methods and fields which the user intends to add for all join points and are not intended to be used in
  * LARA aspects.
  *
@@ -29,17 +31,14 @@ public class AnyWeaver extends AAnyWeaver {
 
     private static final String WEAVER_NAME = "AnyWeaver";
 
-    private DataStore args;
     private AnyNode root;
-
-    public static LanguageSpecification buildLanguageSpecification() {
-        return LanguageSpecification.newInstance(() -> "anycompiler/weaverspecs/joinPointModel.xml",
-                () -> "anycompiler/weaverspecs/artifacts.xml",
-                () -> "anycompiler/weaverspecs/actionModel.xml");
-    }
 
     public AnyWeaver() {
         root = null;
+    }
+
+    public AnyNode getRootNode() {
+        return root;
     }
 
     /**
@@ -51,8 +50,8 @@ public class AnyWeaver extends AAnyWeaver {
      * @return true if the file type is valid
      */
     @Override
-    public boolean begin(List<File> sources, File outputDir, DataStore args) {
-        this.args = args;
+    protected boolean begin(List<File> sources, File outputDir, DataStore args) {
+        setData(args);
 
         // For now, using json parser
 
@@ -91,7 +90,7 @@ public class AnyWeaver extends AAnyWeaver {
      * @return if close was successful
      */
     @Override
-    public boolean close() {
+    protected boolean close() {
         // Terminate weaver execution with final steps required and writing output files
         return true;
     }
@@ -112,17 +111,18 @@ public class AnyWeaver extends AAnyWeaver {
     }
 
     @Override
-    protected LanguageSpecification buildLangSpecs() {
-        return buildLanguageSpecification();
-    }
-
-    @Override
     public String getName() {
         return WEAVER_NAME;
     }
 
     @Override
-    public JoinPoint getRootJp() {
+    public AJoinpoint<?> getRootJp() {
         return AnyJoinpoints.create(root, this);
+    }
+
+    @Override
+    public AstMethods getAstMethods() {
+        return new TreeNodeAstMethods<>(this, AnyNode.class, node -> AnyJoinpoints.create(node, this),
+                AnyNode::getKind, node -> node.getChildren());
     }
 }

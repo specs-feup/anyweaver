@@ -14,28 +14,24 @@
 package pt.up.fe.specs.anycompiler.weaver.joinpoints;
 
 import pt.up.fe.specs.anycompiler.ast.AnyNode;
-import pt.up.fe.specs.anycompiler.weaver.AnyJoinpoints;
 import pt.up.fe.specs.anycompiler.weaver.AnyWeaver;
-import pt.up.fe.specs.anycompiler.weaver.abstracts.joinpoints.AApp;
-import pt.up.fe.specs.anycompiler.weaver.abstracts.joinpoints.AJoinPoint;
+import pt.up.fe.specs.anycompiler.weaver.abstracts.joinpoints.AAny;
 
-public class AppJp extends AApp {
+public class AnyAny<Self extends AnyAny<Self>> extends AAny<Self> {
 
-    private final AnyNode app;
-
-    public AppJp(AnyNode app, AnyWeaver weaver) {
-        super(weaver);
-        this.app = app;
+    public AnyAny(AnyNode node, AnyWeaver weaver) {
+        super(node, weaver);
     }
 
     @Override
-    public AnyNode getNode() {
-        return app;
+    public AnyNode getNodeImpl() {
+        return (AnyNode) super.getNodeImpl();
     }
 
     @Override
-    public AJoinPoint addAstImpl(AJoinPoint ast) {
-        return AnyJoinpoints.create(app.addChild(ast.getNode()), getWeaverEngine());
+    public boolean getInstanceOfImpl(String joinpointClassname) {
+        // The 'any' join point covers all node kinds, so match against the kind
+        // of the node as well (e.g., Query.search("STREAM::load"))
+        return getNodeImpl().isInstance(joinpointClassname) || super.getInstanceOfImpl(joinpointClassname);
     }
-
 }
