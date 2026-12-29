@@ -62,6 +62,7 @@ export class Joinpoint extends LaraJoinPoint {
    * Removes the node associated to this joinpoint from the AST
    */
   detach(): Joinpoint { return wrapJoinPoint(this._javaObject.detach()); }
+  equals(jp: Joinpoint): boolean { return wrapJoinPoint(this._javaObject.equals(unwrapJoinPoint(jp))); }
   /**
    * Gets an attribute with the given name.
    */
